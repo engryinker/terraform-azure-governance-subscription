@@ -4,12 +4,12 @@ module "subscription" {
   for_each = var.subscriptions
 
   location          = coalesce(each.value.location, var.location)
-  subscription_tags = coalesce(each.value.tags, var.tags)
+  subscription_tags = local.subscriptions_tags[each.key]
   enable_telemetry  = coalesce(each.value.enable_telemetry, var.enable_telemetry)
 
   subscription_alias_enabled                           = each.value.subscription_alias_enabled
-  subscription_alias_name                              = each.value.subscription_alias_name
-  subscription_display_name                            = each.value.subscription_display_name
+  subscription_alias_name                              = local.subscriptions_alias_names[each.key]
+  subscription_display_name                            = local.subscriptions_display_names[each.key]
   subscription_billing_scope                           = each.value.subscription_billing_scope
   subscription_workload                                = each.value.subscription_workload
   subscription_id                                      = each.value.subscription_id
